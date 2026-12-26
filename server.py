@@ -2,7 +2,7 @@
 
 from flask import Flask, render_template, request
 
-from EmotionDetection import emotion_detector
+from EmotionDetection import EmotionServiceError, emotion_detector
 
 app = Flask(__name__)
 
@@ -16,8 +16,14 @@ def render_index_page():
 @app.route("/emotionDetector")
 def detect_emotion():
     """Analyze the submitted text and return the formatted result."""
-    text_to_analyze = request.args.get("textToAnalyze", "")
-    result = emotion_detector(text_to_analyze)
+    text_to_analyze = request.args.get("textToAnalyze", "").strip()
+
+    try:
+        result = emotion_detector(text_to_analyze)
+    except EmotionServiceError:
+        app.logger.exception("Emotion detection failed")
+        # Sent with status 200 because the provided front end ignores the rest.
+        return "Service unavailable! Please try again later!"
 
     if result["dominant_emotion"] is None:
         return "Invalid text! Please try again!"
