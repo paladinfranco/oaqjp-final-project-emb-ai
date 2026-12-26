@@ -150,4 +150,4 @@ Desarrollado por **Roberto Franco** ([@paladinfranco](https://github.com/paladin
 
 Se distribuye bajo la [licencia Apache 2.0](LICENSE).
 
-Si tienes alguna sugerencia o encuentras un error, abre una *issue*. ¡Gracias por tu interés!
+Las sugerencias y mejoras son bienvenidas mediante *pull request*. ¡Gracias por tu interés!
