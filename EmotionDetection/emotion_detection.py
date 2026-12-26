@@ -16,7 +16,11 @@ EMOTIONS = ("anger", "disgust", "fear", "joy", "sadness")
 
 
 def emotion_detector(text_to_analyze):
-    """Return the emotion scores and the dominant emotion for the given text."""
+    """Return the emotion scores and the dominant emotion for the given text.
+
+    Every value is None when the service rejects the text as invalid, for
+    example because it is blank.
+    """
     payload = {"raw_document": {"text": text_to_analyze}}
     response = requests.post(
         EMOTION_URL,
@@ -24,6 +28,9 @@ def emotion_detector(text_to_analyze):
         headers=EMOTION_HEADERS,
         timeout=REQUEST_TIMEOUT_SECONDS,
     )
+    if response.status_code == 400:
+        return dict.fromkeys((*EMOTIONS, "dominant_emotion"))
+
     prediction = json.loads(response.text)
     scores = prediction["emotionPredictions"][0]["emotion"]
     result = {emotion: scores[emotion] for emotion in EMOTIONS}
